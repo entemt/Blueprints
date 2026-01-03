@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "blueprints",
+  "version": "${version}",
+  "name": "Blueprints",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/blueprints/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.ente.blueprints.client.BlueprintsDataGenerator"
+    ],
+    "client": [
+      "org.ente.blueprints.client.BlueprintsClient"
+    ],
+    "main": [
+      "org.ente.blueprints.Blueprints"
+    ]
+  },
+  "mixins": [
+    "blueprints.mixins.json",
+    {
+      "config": "blueprints.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
